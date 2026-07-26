@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDFCam Pro — Scan, Sign & Manage PDFs</title>
+<meta name="description" content="PDFCam Pro turns your phone into a document scanner. OCR text recognition, digital signatures, PDF merge, split, compress and password protection — all on your device.">
+<link rel="icon" href="https://play-lh.googleusercontent.com/TYcImDMpaCGoHWW6krI2szsANJjz1QNM85iigCeHg7PKb5EN2d6rkXGfzIDnMNOoX3es_QlY-hCteu6PsoxKxRs=w64-h64">
+<meta property="og:title" content="PDFCam Pro — Scan, Sign & Manage PDFs">
+<meta property="og:description" content="Turn your phone into a document scanner. OCR, signatures, PDF tools — all on-device.">
+<meta property="og:image" content="https://play-lh.googleusercontent.com/TYcImDMpaCGoHWW6krI2szsANJjz1QNM85iigCeHg7PKb5EN2d6rkXGfzIDnMNOoX3es_QlY-hCteu6PsoxKxRs=w512-h512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F8FA;
+    --surface:#FFFFFF;
+    --ink:#10131A;
+    --ink-soft:#5B6472;
+    --accent:#0EA5E9;
+    --accent-deep:#0369A1;
+    --line:#E4E7EC;
+    --radius:14px;
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'IBM Plex Sans',system-ui,sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.wordmark{
+    font-family:'Space Grotesk',system-ui,sans-serif;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  img{max-width:100%;display:block;}
+
+  /* header */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:rgba(247,248,250,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .navbar{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:var(--maxw);margin:0 auto;}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+  .brand img{width:32px;height:32px;border-radius:8px;}
+  .brand span{font-weight:600;font-size:1.05rem;color:var(--ink);}
+  nav.links{display:flex;gap:28px;font-size:0.92rem;font-weight:500;}
+  nav.links a{text-decoration:none;color:var(--ink-soft);}
+  nav.links a:hover{color:var(--accent-deep);}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--accent);color:#fff;
+    padding:11px 20px;border-radius:999px;
+    font-weight:600;font-size:0.92rem;text-decoration:none;
+    box-shadow:0 6px 16px -6px rgba(14,165,233,0.55);
+    transition:background .15s ease, transform .15s ease;
+  }
+  .btn:hover{background:var(--accent-deep);transform:translateY(-1px);}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none;}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent-deep);}
+
+  /* hero */
+  .hero{padding:76px 0 40px;}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:48px;align-items:center;}
+  .eyebrow{
+    display:inline-block;font-size:0.78rem;font-weight:600;letter-spacing:0.06em;
+    text-transform:uppercase;color:var(--accent-deep);
+    background:#E0F2FE;padding:5px 12px;border-radius:999px;margin-bottom:18px;
+  }
+  .hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:700;margin:0 0 18px;line-height:1.08;}
+  .hero p.lead{font-size:1.08rem;color:var(--ink-soft);max-width:46ch;margin:0 0 30px;}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px;}
+  .hero-meta{font-size:0.85rem;color:var(--ink-soft);}
+
+  /* phone / scan mock */
+  .phone-stage{display:flex;justify-content:center;}
+  .phone{
+    position:relative;width:230px;height:470px;
+    background:#0F172A;border-radius:34px;padding:10px;
+    box-shadow:0 30px 60px -20px rgba(15,23,42,0.35);
+  }
+  .phone-screen{
+    position:relative;overflow:hidden;width:100%;height:100%;
+    border-radius:26px;background:#F8FAFC;
+  }
+  .doc{
+    position:absolute;left:18px;right:18px;top:34px;bottom:34px;
+    background:#fff;border-radius:8px;box-shadow:0 1px 0 rgba(0,0,0,0.04);
+    padding:16px 14px;
+  }
+  .doc .ln{height:7px;border-radius:3px;background:#E4E7EC;margin-bottom:10px;}
+  .doc .ln.w1{width:70%;} .doc .ln.w2{width:92%;} .doc .ln.w3{width:55%;}
+  .doc .ln.w4{width:85%;} .doc .ln.w5{width:40%;background:#BAE6FD;}
+  .scanline{
+    position:absolute;left:0;right:0;height:3px;
+    background:linear-gradient(90deg, transparent, var(--accent) 20%, #7DD3FC 50%, var(--accent) 80%, transparent);
+    box-shadow:0 0 14px 3px rgba(14,165,233,0.65);
+    animation:scan 2.6s cubic-bezier(.45,0,.55,1) infinite;
+  }
+  @keyframes scan{
+    0%{top:8%;opacity:0;}
+    8%{opacity:1;}
+    50%{top:88%;opacity:1;}
+    58%{opacity:0;}
+    100%{top:88%;opacity:0;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .scanline{animation:none;top:50%;opacity:0.9;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* sections */
+  .block{padding:44px 0;}
+  .section-head{max-width:56ch;margin-bottom:40px;}
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin:0 0 10px;}
+  .section-head p{color:var(--ink-soft);margin:0;}
+
+  /* features */
+  .feature-grid{display:grid;grid-template-columns:1fr;gap:18px;}
+  .feature{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:24px;
+  }
+  .feature .icon{
+    width:38px;height:38px;border-radius:10px;
+    background:#E0F2FE;color:var(--accent-deep);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:16px;
+  }
+  .feature h3{font-size:1.02rem;margin:0 0 8px;}
+  .feature p{margin:0;color:var(--ink-soft);font-size:0.92rem;}
+
+  /* screenshots */
+  .shot-row{
+    display:flex;gap:18px;overflow-x:auto;padding:6px 6px 18px;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  }
+  .shot-row img{
+    scroll-snap-align:start;flex:0 0 auto;
+    height:340px;width:auto;border-radius:16px;
+    border:1px solid var(--line);background:#fff;
+  }
+
+  /* cta band */
+  .cta-band{
+    background:linear-gradient(135deg,#0C4A6E,#0369A1 55%,#0EA5E9);
+    color:#fff;border-radius:20px;padding:52px 40px;
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;
+  }
+  .cta-band h2{margin:0 0 8px;font-size:1.6rem;}
+  .cta-band p{margin:0;color:#DBEEFC;max-width:42ch;}
+  .cta-band .btn{background:#fff;color:var(--accent-deep);box-shadow:none;}
+  .cta-band .btn:hover{background:#F0F9FF;}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:40px 0 60px;}
+  .foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;font-size:0.9rem;color:var(--ink-soft);}
+  .foot-links{display:flex;gap:22px;flex-wrap:wrap;}
+  .foot-links a{text-decoration:none;color:var(--ink-soft);}
+  .foot-links a:hover{color:var(--accent-deep);}
+  .fine{margin-top:26px;font-size:0.8rem;color:#8B94A3;}
+
+  @media (min-width:860px){
+    .hero-grid{grid-template-columns:1.1fr 0.9fr;}
+    .feature-grid{grid-template-columns:repeat(3,1fr);}
+    nav.links{display:flex;}
+  }
+  @media (max-width:859px){
+    nav.links{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="navbar">
+    <a class="brand" href="#top">
+      <img src="https://play-lh.googleusercontent.com/TYcImDMpaCGoHWW6krI2szsANJjz1QNM85iigCeHg7PKb5EN2d6rkXGfzIDnMNOoX3es_QlY-hCteu6PsoxKxRs=w64-h64" alt="">
+      <span>PDFCam Pro</span>
+    </a>
+    <nav class="links">
+      <a href="#features">Features</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#legal">Legal</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.jain.pdfcampro">Get the app</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Android · Free · Contains ads</span>
+        <h1>Your phone,<br>now a document scanner.</h1>
+        <p class="lead">PDFCam Pro scans, reads, signs and organizes your documents — entirely on your device. No uploads, no accounts, no waiting.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.jain.pdfcampro">▶ Get it on Google Play</a>
+          <a class="btn ghost" href="#features">See what it does</a>
+        </div>
+        <p class="hero-meta">Built and maintained independently · processes documents on-device</p>
+      </div>
+      <div class="phone-stage">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="doc">
+              <div class="ln w1"></div>
+              <div class="ln w2"></div>
+              <div class="ln w3"></div>
+              <div class="ln w4"></div>
+              <div class="ln w5"></div>
+            </div>
+            <div class="scanline"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap block" id="features">
+    <div class="section-head">
+      <span class="eyebrow">Features</span>
+      <h2>Everything a scanned document needs</h2>
+      <p>From capture to a finished, secured PDF — no separate apps required.</p>
+    </div>
+    <div class="feature-grid">
+
+      <div class="feature">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M20 8V5a1 1 0 0 0-1-1h-3M4 16v3a1 1 0 0 0 1 1h3M20 16v3a1 1 0 0 1-1 1h-3"/><line x1="4" y1="12" x2="20" y2="12"/></svg></div>
+        <h3>Smart document scanning</h3>
+        <p>Automatic edge detection and image enhancement turn a phone photo into a crisp, cropped PDF in seconds.</p>
+      </div>
+
+      <div class="feature">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg></div>
+        <h3>OCR text recognition</h3>
+        <p>Extract editable, copyable text from scans in English, Hindi (Devanagari) and more.</p>
+      </div>
+
+      <div class="feature">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M21 7v6"/></svg></div>
+        <h3>Digital signature</h3>
+        <p>Sign documents on-screen and place your signature exactly where it's needed. No printing required.</p>
+      </div>
+
+      <div class="feature">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>Password protection</h3>
+        <p>Lock sensitive PDFs with a password, or remove passwords from files you already own.</p>
+      </div>
+
+      <div class="feature">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="8" rx="1"/><rect x="13" y="12" width="8" height="8" rx="1"/><path d="M11 8h4a2 2 0 0 1 2 2v2"/></svg></div>
+        <h3>Merge, split & compress</h3>
+        <p>Combine files, break large PDFs apart, or shrink file size for easy sharing — no quality loss.</p>
+      </div>
+
+      <div class="feature">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="8" cy="12" r="2"/><line x1="14" y1="10" x2="18" y2="10"/><line x1="14" y1="14" x2="18" y2="14"/></svg></div>
+        <h3>ID card mode</h3>
+        <p>Scan both sides of an ID card onto a single page — ready to print or share.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wrap block" id="screenshots">
+    <div class="section-head">
+      <span class="eyebrow">Screenshots</span>
+      <h2>See it in action</h2>
+      <p>Straight from the Play Store listing.</p>
+    </div>
+    <div class="shot-row">
+      <img src="https://play-lh.googleusercontent.com/BcUlQ_mhcJ-C0KJK4Lox70o5CBwAP5kQg3Ej9pWP-CpeAfD1l7Jfn_i4BU37-jg-KuPof-xU7c9Y4sITpSYzkQ=w526-h296" alt="PDFCam Pro screenshot 1" loading="lazy">
+      <img src="https://play-lh.googleusercontent.com/PM3-sNZAeP31-ukZkdCoNXD4eM4xU2PF5rD--4eeAWzFBx0K-ln7cCr9FWlbFfIQ8YXI_jsCZES9TQOf5HvWIg=w526-h296" alt="PDFCam Pro screenshot 2" loading="lazy">
+      <img src="https://play-lh.googleusercontent.com/XaWFFMiMZ7DB_cNpgPBFmYSIICActalJoQYtakC0vbXdYvUfG7SDMowcOFi2OU74CSyPkZfqc-vC5GsPgbXm=w526-h296" alt="PDFCam Pro screenshot 3" loading="lazy">
+      <img src="https://play-lh.googleusercontent.com/0dF1NRh42ZH8rE66EVpNGGNxSLqQYwh1iEH5C_KRhF_yAQJT9nkdj-ueQlUvvfvWah9EBECbn6dh3871oAakug=w526-h296" alt="PDFCam Pro screenshot 4" loading="lazy">
+      <img src="https://play-lh.googleusercontent.com/_kWTkDdOSKRxok_IXRDLWQUTMxVrOOSvDdZJFSwUfzQccUvJD-sH13cGka8oMzJ2c8QhQO_vRf5AvsASid5qby8=w526-h296" alt="PDFCam Pro screenshot 5" loading="lazy">
+    </div>
+  </div>
+
+  <div class="wrap block">
+    <div class="cta-band">
+      <div>
+        <h2>Free to download. Ready in seconds.</h2>
+        <p>Available now on Google Play for Android.</p>
+      </div>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.jain.pdfcampro">▶ Get it on Google Play</a>
+    </div>
+  </div>
+</main>
+
+<footer id="legal">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="brand" style="margin-bottom:10px;">
+        <img src="https://play-lh.googleusercontent.com/TYcImDMpaCGoHWW6krI2szsANJjz1QNM85iigCeHg7PKb5EN2d6rkXGfzIDnMNOoX3es_QlY-hCteu6PsoxKxRs=w32-h32" alt="" style="width:24px;height:24px;border-radius:6px;">
+        <span style="font-weight:600;color:var(--ink);">PDFCam Pro</span>
+      </div>
+      <p style="max-width:32ch;">A document scanner and PDF toolkit for Android.</p>
+    </div>
+    <nav class="foot-links" id="contact">
+      <a href="https://play.google.com/store/apps/details?id=com.jain.pdfcampro">Google Play</a>
+      <a href="https://sites.google.com/view/PDFCamPro-policy">Privacy Policy</a>
+      <a href="https://sites.google.com/view/PDFCamPro-terms">Terms of Service</a>
+      <a href="mailto:pdfcampro.support@gmail.com">Contact support</a>
+    </nav>
+  </div>
+  <div class="wrap fine">© 2026 PDFCam Pro. All rights reserved. · Developed independently in India.</div>
+</footer>
+
+</body>
+</html>
+
